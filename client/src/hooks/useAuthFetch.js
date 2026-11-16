@@ -31,10 +31,15 @@ export function useAuthFetch() {
                 method: 'POST',
                 credentials: 'include',
             });
+
+            if (r.status === 401 || r.status === 403) {
+                const body = await r.json().catch(() => ({}));
+                throw new AuthExpiredError(body.error);
+            }
+
+            if (!r.ok) throw new Error(`토큰 갱신 실패 (${r.status})`);
+
             const data = await r.json();
-
-            if (!r.ok) throw new AuthExpiredError(data.error);
-
             dispatch(login(data));
             localStorage.setItem('auth', JSON.stringify(data));
             return data;
