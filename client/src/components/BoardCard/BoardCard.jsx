@@ -30,8 +30,7 @@ function BoardCard({ board }) {
     return (
         <div className={styles.card}>
             <div className={styles.coverWrapper}>
-                {/* <Link to={`/boards/${board._id}`}> */}
-                <Link to={`/${username}/${board.name}`} state={{ board }}>
+                <Link to={`/boards/${board._id}`}>
                     <div className={styles.overlay}></div>
                     <div className={styles.cover}>
                         <div className={styles.left}>

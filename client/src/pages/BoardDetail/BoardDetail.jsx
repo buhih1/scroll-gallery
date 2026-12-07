@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import styles from './BoardDetail.module.css'
 import { useSelector } from 'react-redux';
 import Button from '../../components/Button/Button';
@@ -11,8 +11,7 @@ import { useModal } from '../../contexts/ModalContext';
 const buttonStyle = { padding: '20px', borderRadius: '24px' };
 
 export default function BoardDetail() {
-    const { state } = useLocation();
-    const boardId = state?.board._id;
+    const { id: boardId } = useParams();
     const auth = useSelector(state => state.auth)
     const { showModal } = useModal();
     const navigate = useNavigate();
