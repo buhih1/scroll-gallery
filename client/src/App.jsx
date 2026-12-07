@@ -93,7 +93,7 @@ function App() {
           <Routes>
             <Route path='/' element={<Home />} />
             <Route path='/pins/:id' element={<PinDetail />} />
-            <Route path='/:username/:boardname' element={<BoardDetail />} />
+            <Route path='/boards/:id' element={<BoardDetail />} />
             <Route path='/pin-creation-tool' element={
               <ProtectedRoute showLogin={() => setShowLogin(true)}>
                 <PinUpload showLogin={() => setShowLogin(true)} />
