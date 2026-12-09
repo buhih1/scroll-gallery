@@ -116,7 +116,7 @@ export default function EditBoardModal({ onClose, isTop, board, onDeleted }) {
                     <div>
                         <div className={`${styles.inputCard} ${validationErrors.name ? styles.alertInput : ''}`}>
                             <label htmlFor="name">이름</label>
-                            <input className={styles.input} value={formData.name} onChange={handleChange('name')} type="text" id="name" placeholder='사람들에게 회원님의 핀에 대해 설명해 보세요' />
+                            <input className={styles.input} value={formData.name} onChange={handleChange('name')} type="text" id="name" placeholder="예: '가고 싶은 곳' 또는 '요리법'" />
                         </div>
                         {validationErrors.name &&
                             <div className={styles.alert}>
@@ -128,7 +128,7 @@ export default function EditBoardModal({ onClose, isTop, board, onDeleted }) {
                     <div>
                         <div className={`${styles.inputCard} ${validationErrors.description ? styles.alertInput : ''}`} onClick={() => textareaRef.current?.focus()}>
                             <label htmlFor="description">설명</label>
-                            <textarea ref={textareaRef} value={formData.description} onChange={handleChange('description')} className={styles.input} name="description" id="description" placeholder='핀에 대해 설명하세요'></textarea>
+                            <textarea ref={textareaRef} value={formData.description} onChange={handleChange('description')} className={styles.input} name="description" id="description" placeholder='무엇에 관한 보드인가요?'></textarea>
                         </div>
                         {validationErrors.description &&
                             <div className={styles.alert}>
