@@ -30,25 +30,23 @@ function BoardCard({ board }) {
     return (
         <div className={styles.card}>
             <div className={styles.coverWrapper}>
-                <Link to={`/boards/${board._id}`}>
-                    <div className={styles.overlay}></div>
-                    <div className={styles.cover}>
-                        <div className={styles.left}>
-                            <div className={styles.bigBox}>
-                                {coverPins[0] && <img src={coverPins[0].imageURL} />}
-                            </div>
-                        </div>
-                        <div className={styles.right}>
-                            <div className={styles.smallBoxTop}>
-                                {coverPins[1] && <img src={coverPins[1].imageURL} />}
-                            </div>
-                            <div className={styles.smallBoxBottom}>
-                                {coverPins[2] && <img src={coverPins[2].imageURL} />}
-                            </div>
-                            <div></div>
+                <div className={styles.overlay}></div>
+                <div className={styles.cover}>
+                    <div className={styles.left}>
+                        <div className={styles.bigBox}>
+                            {coverPins[0] && <img src={coverPins[0].imageURL} />}
                         </div>
                     </div>
-                </Link>
+                    <div className={styles.right}>
+                        <div className={styles.smallBoxTop}>
+                            {coverPins[1] && <img src={coverPins[1].imageURL} />}
+                        </div>
+                        <div className={styles.smallBoxBottom}>
+                            {coverPins[2] && <img src={coverPins[2].imageURL} />}
+                        </div>
+                        <div></div>
+                    </div>
+                </div>
                 <div className={styles.buttonOverlay}>
                     <div className={styles.button}>
                         {
@@ -61,7 +59,9 @@ function BoardCard({ board }) {
                 </div>
             </div>
             <div className={styles.meta}>
-                <h2 className={styles.name}>{name}</h2>
+                <h2 className={styles.name}>
+                    <Link to={`/boards/${board._id}`} className={styles.cardLink}>{name}</Link>
+                </h2>
                 <div className={styles.stats}>
                     <p className={styles.pinCount}>{`핀 ${pinCount}개`}</p>
                     <p className={styles.updatedAt}>{lastPinAddedAt ? lastPinAddedRelative : createdRelative}</p>
