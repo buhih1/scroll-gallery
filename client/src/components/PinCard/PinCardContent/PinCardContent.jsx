@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import styles from "./PinCardContent.module.css"
 import Button from "../../Button/Button"
 import { useEffect, useRef, useState } from "react"
@@ -12,7 +12,7 @@ import { showBoardSaveToast, showToast } from "../../../utils/toast/toast";
 import { boardKeys } from "../../../api/boards";
 import { BASE_URL } from "../../../api/config";
 
-function PinCardContent({ pin, context }) {
+function PinCardContent({ pin, context, board }) {
     const auth = useSelector(state => state.auth)
     const isLogined = !!auth.accessToken
     const [isBoardSelectorOpen, setIsBoardSelectorOpen] = useState(false);
@@ -23,11 +23,11 @@ function PinCardContent({ pin, context }) {
     const boardTriggerRef = useRef(null);
     const queryClient = useQueryClient();
     const { showModal } = useModal();
-    const { state } = useLocation();
-    const board = state?.board;
     const { username } = useParams();
     const authFetch = useAuthFetch();
-    const isOwner = auth.user?.username === username || (board ? auth.user?._id === board.ownerId : false);
+    const isOwner = context === 'board'
+        ? auth.user?._id === board?.ownerId
+        : auth.user?.username === username;
 
     const { mutate: saveToBoard, isPending: isSavingToBoard } = useMutation({
         mutationFn: async ({ pinId, boardId }) => {
