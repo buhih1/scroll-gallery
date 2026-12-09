@@ -2,7 +2,7 @@ import styles from "./PinCard.module.css"
 import { useEffect, useRef, useState } from "react"
 import PinCardContent from "./PinCardContent/PinCardContent"
 
-function PinCard({ pin, context }) {
+function PinCard({ pin, context, board }) {
     const [isFarOutOfView, setIsFarOutOfView] = useState(false);
     const slotRef = useRef(null);
     const heightRef = useRef(null);
@@ -39,7 +39,7 @@ function PinCard({ pin, context }) {
             className={styles.pinCardSlot}
             style={isFarOutOfView ? { minHeight: heightRef.current ?? 'auto' } : undefined}
         >
-            {isFarOutOfView ? null : <PinCardContent pin={pin} context={context} />}
+            {isFarOutOfView ? null : <PinCardContent pin={pin} context={context} board={board} />}
         </div>
     )
 }

@@ -163,7 +163,8 @@ export default function BoardDetail() {
         </div>
         <MasonryGrid
             pins={pins.filter(filter)}
-            context='board' />
+            context='board'
+            board={board} />
         <div ref={sentinelRef} style={{ height: '1px' }} />
     </div>
 }

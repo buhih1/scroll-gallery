@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { useEffect } from 'react'
 import PinCard from '../../components/PinCard/PinCard'
 
-function MasonryGrid({ pins, context = "home" }) {
+function MasonryGrid({ pins, context = "home", board }) {
     const [cols, setCols] = useState([]); // 배열된 pin들
     const [colCount, setColCount] = useState(getColCount(null)); // 열 개수
 
@@ -101,7 +101,7 @@ function MasonryGrid({ pins, context = "home" }) {
                         <div key={idx} className={styles.imgColumn}>
                             {
                                 col.map((pin) => (
-                                    <PinCard key={pin.sortId ?? pin._id} pin={pin} context={context}></PinCard>
+                                    <PinCard key={pin.sortId ?? pin._id} pin={pin} context={context} board={board}></PinCard>
                                 ))
                             }
                         </div>
