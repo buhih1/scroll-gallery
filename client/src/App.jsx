@@ -25,6 +25,7 @@ import { ModalProvider } from './contexts/ModalProvider'
 import { Toaster } from 'react-hot-toast';
 import Search from './pages/Search/Search'
 import { BASE_URL } from './api/config'
+import { showErrorToast } from './utils/toast/toast'
 
 function App() {
   const dispatch = useDispatch()
@@ -37,6 +38,11 @@ function App() {
   const [state, setState] = useState('home');
 
   async function handleLogout() {
+    dispatch(logout())
+    localStorage.removeItem('auth')
+    navigate('/')
+    setActivePanel(null);
+
     try {
       const res = await fetch(`${BASE_URL}/auth/logout`, {
         method: 'POST',
@@ -45,16 +51,10 @@ function App() {
       })
 
       if (!res.ok) {
-        console.log('로그아웃에 실패했습니다.')
-        return;
+        showErrorToast('이 기기에서는 로그아웃됐어요. 서버 정리에는 실패했어요.');
       }
-
-      dispatch(logout())
-      localStorage.removeItem('auth')
-      navigate('/')
-      setActivePanel(null);
     } catch (err) {
-      console.log('네트워크 연결을 확인해주세요.')
+      showErrorToast('이 기기에서는 로그아웃됐어요. 네트워크 연결을 확인해주세요.')
     }
   }
 

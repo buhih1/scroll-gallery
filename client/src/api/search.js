@@ -3,7 +3,7 @@ import { BASE_URL } from "./config";
 export const searchKeys = {
     all: ['search'],
     pins: (keyword) => ['search', 'pins', keyword],
-    myPins: (keyword) => ['search', 'my-pins', keyword],
+    myPins: (userId, keyword) => ['search', 'my-pins', userId, keyword],
 };
 
 export const getPins = async (keyword, cursor) => {
